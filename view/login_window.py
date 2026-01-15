@@ -64,11 +64,19 @@ class LoginWindow(Ui_Form, QWidget):
 
         # 登陆
         if tag == 'login':
+            # 检查是否已经在登录过程中，防止重复点击
+            if hasattr(self, '_is_logging_in') and self._is_logging_in:
+                return  # 如果正在登录，则直接返回，不执行新的登录操作
+            
             username = self.username_lineEdit.text()
             password = self.password_lineEdit.text()
             if '' in [username, password]:
                 msg_box(self, '提示', '请输入用户名或密码!')
                 return
+            # 禁用登录按钮，防止重复点击
+            self.login_pushButton.setEnabled(False)
+            # 设置登录状态标志
+            self._is_logging_in = True
             login_th = Thread(target=self.login, args=(username, password))
             login_th.start()
 
@@ -79,16 +87,26 @@ class LoginWindow(Ui_Form, QWidget):
         :param password: 匹配的密码
         :return: 验证出错返回,并发射相应TAG的信号
         """
-        db = DBHelp()
-        count, res = db.query_super(table_name='user', column_name='username', condition=username)
-        if count == 0:
-            self.login_done_signal.emit(1)
-            return
-        if get_md5(password) != res[0][2]:
-            self.login_done_signal.emit(11)
-            return
-        self.role = res[0][3]
-        self.login_done_signal.emit(111)
+        try:
+            db = DBHelp.get_instance()  # 使用单例模式获取数据库连接
+            
+            # 测试数据库连接
+            if not db.test_connection():
+                self.login_done_signal.emit(1)  # 连接失败，返回用户不存在的信号
+                return
+                
+            count, res = db.query_super(table_name='user', column_name='username', condition=username)
+            if count == 0:
+                self.login_done_signal.emit(1)
+                return
+            if get_md5(password) != res[0][2]:
+                self.login_done_signal.emit(11)
+                return
+            self.role = res[0][3]
+            self.login_done_signal.emit(111)
+        except Exception as e:
+            print(f"登录错误: {e}")
+            self.login_done_signal.emit(1)  # 连接错误也返回用户不存在的信号
 
     def handle_login(self, login_result):
         """
@@ -96,6 +114,11 @@ class LoginWindow(Ui_Form, QWidget):
         :param login_result: 登陆处理TAG
         :return: 登陆出错返回
         """
+        # 重新启用登录按钮
+        self.login_pushButton.setEnabled(True)
+        # 重置登录状态标志
+        self._is_logging_in = False
+        
         if login_result == 1:
             msg_box(self, '提示', '用户名不存在,请重试!')
             return

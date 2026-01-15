@@ -90,7 +90,7 @@
       </font>
      </property>
      <property name="text">
-      <string>NCU图书管理系统</string>
+      <string>ZZUIT图书管理系统</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>

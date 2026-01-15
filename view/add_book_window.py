@@ -32,26 +32,38 @@ class AddBookWindow(Ui_Form, QWidget):
         获取输入并检查后将其插入数据库
         :return:
         """
-        book_name = self.book_name_lineEdit.text()
-        author = self.author_lineEdit.text()
-        publish_company = self.publish_company_lineEdit.text()
-        publish_date = self.publish_date_lineEdit.text()
-        #store_num = self.store_num_lineEdit.text()
-        store_num = int(self.store_num_lineEdit.text())
-        if '' in [book_name, author, publish_company, publish_date, store_num]:
-            msg_box(self, '错误', '请输入图书的关键信息!')
+        book_name = self.book_name_lineEdit.text().strip()
+        author = self.author_lineEdit.text().strip()
+        publish_company = self.publish_company_lineEdit.text().strip()
+        publish_date = self.publish_date_lineEdit.text().strip()
+        store_num_str = self.store_num_lineEdit.text().strip()
+        if '' in [book_name, author, publish_company, publish_date, store_num_str]:
+            msg_box(self, '错误', '请输入图书的关键信息')
+            return
+        try:
+            store_num = int(store_num_str)
+        except Exception:
+            msg_box(self, '错误', '库存数量必须为正整数')
+            return
+        if store_num <= 0:
+            msg_box(self, '错误', '库存数量必须为正整数')
             return
         db = DBHelp()
-        # 看是否已经有添加过同名的书籍
-        count, res = db.query_super(table_name='book', column_name='book_name', condition=book_name)
-        if count:
-            msg_box(self, '错误', '已存在同名书籍!')
+        try:
+            count, res = db.query_super(table_name='book', column_name='book_name', condition=book_name)
+            if count:
+                msg_box(self, '错误', '已存在同名书籍')
+                return
+            book_info = [get_uuid(), book_name, author, publish_company, store_num, 0, get_current_time(), publish_date]
+            db.add_book(data=book_info)
+            db.db_commit()
+        except Exception:
+            db.db_rollback()
+            msg_box(self, '错误', '添加图书失败，请检查输入或数据库连接')
             return
-        book_info = [get_uuid(), book_name, author, publish_company, store_num, 0, get_current_time(), publish_date]
-        db.add_book(data=book_info)
-        db.db_commit()
-        db.instance = None
-        del db
-        self.add_book_don_signal.emit()#条件满足时发出添加图书的信号
+        finally:
+            db.instance = None
+            del db
+        self.add_book_don_signal.emit()
         self.close()
-        msg_box(self, '提示', '添加新图书成功!')
+        msg_box(self, '提示', '添加新图书成功')

@@ -112,7 +112,7 @@ class Ui_Form(object):
     def retranslateUi(self, Form):
         _translate = QtCore.QCoreApplication.translate
         Form.setWindowTitle(_translate("Form", "Form"))
-        self.label.setText(_translate("Form", "NCU图书管理系统"))
+        self.label.setText(_translate("Form", "ZZUIT图书管理系统"))
         self.label_2.setText(_translate("Form", "用户:"))
         self.username_lineEdit.setText(_translate("Form", "admin"))
         self.label_3.setText(_translate("Form", "密码:"))

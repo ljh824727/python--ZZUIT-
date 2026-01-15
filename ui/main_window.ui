@@ -59,12 +59,7 @@
          <property name="text">
           <string>反馈交流</string>
          </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>关于</string>
-         </property>
-        </item>
+
        </widget>
       </item>
       <item>
@@ -121,7 +116,7 @@
              <string notr="true">font: 14pt bold &quot;宋体&quot;;</string>
             </property>
             <property name="text">
-             <string>南昌大学图书管理系统</string>
+             <string>郑州工业应用技术学院图书管理系统</string>
             </property>
             <property name="alignment">
              <set>Qt::AlignCenter</set>

@@ -7,8 +7,6 @@ import os
 
 
 def app_path():
-    if hasattr(sys, 'frozen'):
-        return os.path.dirname(sys.executable)
-        # 返回python解释器的路径
-    return os.path.dirname(__file__)
-    # 返回本项目的绝对路径
+    if getattr(sys, 'frozen', False):
+        return getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
+    return os.path.dirname(os.path.abspath(__file__))

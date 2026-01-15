@@ -8,7 +8,7 @@ import traceback
 host = '127.0.0.1'
 port = 3306
 user = 'root'
-password = ''  # 数据库密码
+password = '1234'  # 数据库密码
 
 # 手动输入参数方式
 # print('Starting the create database operation, please enter the information required for the database.')

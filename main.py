@@ -12,4 +12,6 @@ if __name__ == '__main__':
     app = QApplication(sys.argv)  # 创建QT Application对象
     win = LoginWindow()           # 创建登录窗口
     win.show()
+    win.raise_()  # 将窗口带到前台
+    win.activateWindow()  # 激活窗口
     sys.exit(app.exec_())         # 运行主循环，开始事件处理，当退出应用程序时将状态码返回给父进程

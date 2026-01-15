@@ -133,13 +133,11 @@ class Ui_MainWindow(object):
         item.setText(_translate("MainWindow", "图书管理"))
         item = self.listWidget.item(3)
         item.setText(_translate("MainWindow", "反馈交流"))
-        item = self.listWidget.item(4)
-        item.setText(_translate("MainWindow", "关于"))
+
         self.listWidget.setSortingEnabled(__sortingEnabled)
-        self.label.setText(_translate("MainWindow", "南昌大学图书管理系统"))
+        self.label.setText(_translate("MainWindow", "郑州工业应用技术学院图书管理系统"))
         self.label_2.setText(_translate("MainWindow", "用户:"))
         self.current_username_label.setText(_translate("MainWindow", "张三"))
         self.label_4.setText(_translate("MainWindow", "角色:"))
         self.current_role_label.setText(_translate("MainWindow", "普通用户"))
         self.pushButton.setText(_translate("MainWindow", "登出"))
-
